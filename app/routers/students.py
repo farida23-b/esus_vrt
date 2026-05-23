@@ -7,7 +7,6 @@ from app.models.student import StudentStatus
 from app.models.user import UserRole, User
 from app.schemas.student import StudentCreate, StudentResponse, StudentUpdate
 from app.services.student_service import StudentService
-from app.core.database import get_db
 
 router = APIRouter(prefix="/students", tags=["Students"])
 

@@ -25,8 +25,6 @@ app.include_router(users_router, prefix="/api/v1")
 app.include_router(students_router, prefix="/api/v1")
 app.include_router(statistics_router, prefix="/api/v1")
 
-
-
 @app.get("/")
 async def root():
     return {
