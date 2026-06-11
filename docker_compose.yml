@@ -1,0 +1,40 @@
+# docker-compose.yml
+version: "3.9"
+
+services:
+
+  # ── База данных ──────────────────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: esus_vrt_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data   # данные не теряются при перезапуске
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ── FastAPI приложение ───────────────────────────────────────────────────
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:password@db:5432/esus_vrt_db
+      JWT_SECRET_KEY: your-secret-key-change-in-production
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+    depends_on:
+      db:
+        condition: service_healthy   # ждём пока БД поднимется
+    volumes:
+      - ./uploads:/app/uploads       # загруженные файлы сохраняются
+
+volumes:
+  postgres_data:

@@ -9,11 +9,20 @@ from app.core.database import get_db
 from app.core.security import create_access_token
 from app.models.user import UserRole
 from app.schemas.token import Token
-from app.schemas.user import UserResponse
+from app.schemas.user import UserResponse, UserRegister
 from app.services.user_service import UserService
 from app.core.config import settings
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
+
+
+# @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
+# async def register_user(
+#     user_data: UserRegister,
+#     db: Session = Depends(get_db),
+# ):
+#     """Публичная регистрация пользователя - роль автоматически STUDENT"""
+#     return UserService.register_user(db, user_data)
 
 
 @router.post("/token", response_model=Token)
